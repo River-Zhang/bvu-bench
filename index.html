@@ -1,50 +1,16 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beyond Visual Understanding · Zhejiang University</title>
-<meta name="description" content="Can an LLM draw the answer? Explore model-written programs, stroke replays and results across nine visual tasks.">
-<link rel="canonical" href="https://river-zhang.github.io/bvu-bench/">
-<meta property="og:title" content="Beyond Visual Understanding: Frontier LLMs as Direct Visual Producers">
-<meta property="og:image" content="https://river-zhang.github.io/bvu-bench/media/poster.png">
-<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="resources.js"></script><script defer src="app.js"></script><script defer src="results-data.js"></script><script defer src="results-table.js"></script></head>
-<body><header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 54 38" aria-hidden="true"><path d="M4 25Q52 -12 35 9L14 29Q9 36 43 12Q52 6 32 29Q30 33 50 21" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></svg>RELER CCAI</a><div class="links"><a href="#gallery">Gallery</a><a href="#program">Program</a><a href="#results">Results</a></div><a class="mobile-gallery" href="#gallery">Gallery</a></nav></header>
-<main id="top"><section class="wrap hero">
-<div class="identity"><h1>Beyond Visual<br><em>Understanding</em></h1><p class="sub">Frontier LLMs as Direct Visual Producers</p>
-<p class="by" style="font-size:clamp(15px,1.72vw,17px)">Zechuan Zhang, Anmin Liu, <span style="white-space:nowrap">Xinyu Zheng,</span><br>Zongxin Yang &amp; Yi Yang</p>
-<p class="affiliation">Zhejiang University</p>
-<div class="resources" aria-label="Project resources">
-<a id="paper-link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 2h10l4 4v16H5z M14 2v5h5 M8 12h8 M8 16h6"/></svg><b>Paper</b><small>arXiv pending</small></a>
-<a id="github-link" href="https://github.com/River-Zhang/bvu-bench" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.2.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></svg><b>GitHub</b><small>Page source</small></a>
-<a id="hf-link" aria-disabled="true"><span aria-hidden="true">🤗</span><b>Hugging Face</b><small>Coming soon</small></a>
-</div></div>
-<figure><video id="film" controls playsinline muted loop preload="metadata" poster="media/poster.png" src="media/film-v3.mp4" aria-label="Research film, with English on-screen text and instrumental music"></video><figcaption><span>Research film</span><span>01:24 &nbsp; / &nbsp; 1080p</span></figcaption></figure>
-</section>
-<section class="wrap statement"><span class="kicker">Research question</span><p>Can a language model <em>draw the answer?</em> We ask it to write a Python program for each visual task. A fixed renderer draws the strokes. No external vision model supplies the prediction.</p></section>
-<section id="gallery" class="dark"><div class="wrap">
-<div class="row"><h2>Stroke <i>gallery</i></h2><span class="kicker">17 replays &nbsp; / &nbsp; 9 tasks</span></div>
-<div id="groups" class="groups" aria-label="Task families"></div>
-<div id="choices" aria-label="Choose a case"></div>
-<div class="row info"><h3 id="caseName"></h3><span id="who"></span></div>
-<div class="stage"><div class="source" id="source"></div><div class="art"><canvas id="paint" aria-label="Model drawing"></canvas></div></div>
-<div class="transport"><button id="play">Play</button><input aria-label="Stroke replay position" type="range" min="0" max="59" value="0" id="seek"><output id="count"></output><button id="speed" aria-label="Change playback speed">1×</button><button id="large">View final</button></div>
-<p class="note" id="flowNote" hidden>Hue shows motion direction. Brightness shows displacement, reaching full intensity at 20 pixels.</p><p class="note">Drag through 60 snapshots in the original stroke order. The counter shows how many strokes have been drawn. Interactive runs show the last rendered program.</p>
-</div></section>
-<section class="wrap section" id="program"><div class="row"><h2>From pixels <em>to strokes</em></h2><button id="restart" class="textbutton">Replay sequence</button></div>
-<p class="lead">GPT-6 Astra finds the green ink, estimates the yellow paint behind it and rotates the arrow 90° counterclockwise.</p>
-<div class="process">
-<div><h4>Input</h4><img src="media/10-input.png" alt="Bicycle sign with an upward arrow"><p>“Turn the arrow to the left.”</p></div>
-<div><h4>LLM writes Python</h4><div class="code"><pre id="excerpt"></pre></div><button class="textbutton" id="fullcode">Read the full program</button></div>
-<div><h4>Renderer draws</h4><canvas id="sign" aria-label="Road sign edit"></canvas><p id="phase">3,762 strokes</p></div>
-</div><p class="note">The animation shows excerpts from the model’s saved program. The renderer applies its pixel strokes to the source image.</p></section>
-<section id="results" class="section wrap"><h2>Where do LLMs <em>excel?</em></h2>
-<p class="lead">BVU-Bench covers 420 cases. We evaluated <span id="llm-count">12</span> LLMs. The Visual Production Score (VPS) weights the nine tasks equally and averages three runs. The top score was <span id="top-score">67.87</span> for <span id="top-model">GPT-6.2 Astra</span>.</p>
-<div class="scores">
-<div class="scores-bar"><h3 id="scores-title">Nine-task results</h3><label for="metric-family">Metrics <select id="metric-family"><option value="all">All metrics</option></select></label></div>
-<div class="scores-scroll" role="region" tabindex="0" aria-labelledby="scores-title"><table id="score-table" aria-labelledby="scores-title" aria-describedby="scores-note"></table></div>
-<p id="scores-note" class="note">Frontier LLM scores are three-run means. Bold marks the best measured value in each column. Arrows indicate the better direction. A dash marks an unmeasured task or unavailable aggregate.</p>
-</div>
-<div class="result-analysis">
-<article><h3>Segmentation</h3><p>GPT-6 Astra reached <span data-model="GPT-6 Astra" data-metric="referring" data-places="2">81.38</span>% cumulative IoU on referring expressions, compared with <span data-model="LAVT Swin-B" data-metric="referring" data-places="2">51.51</span>% for LAVT. On instance segmentation, GPT-6.1 Terra and Mask2Former were close at <span data-model="GPT-6.1 Terra" data-metric="instance" data-places="2">75.27</span> and <span data-model="Mask2Former Swin-L" data-metric="instance" data-places="2">75.56</span> F1.</p></article>
-<article><h3>Geometry and motion</h3><p>GPT-6.1 Sol’s surface normal error was <span data-model="GPT-6.1 Sol" data-metric="normals" data-places="2">25.52</span>°, versus <span data-model="FE2E" data-metric="normals" data-places="2">13.50</span>° for FE2E. On optical flow, GPT-6.2 Sol matched patches across frames and reached <span data-model="GPT-6.2 Sol" data-metric="flow" data-places="2">1.93</span> pixels of endpoint error, compared with 10.74 for zero motion.</p></article>
-<article><h3>Image creation</h3><p>GPT-6 Astra scored <span data-model="GPT-6 Astra" data-metric="generation" data-places="3">0.913</span> on text–image alignment, close to Flare’s <span data-model="GPT Image 2.6 Flare" data-metric="generation" data-places="3">0.942</span>. Its drawings often resembled illustrations. Flare also scored higher on perceptual quality, 8.16 versus 7.50 out of 10.</p></article></div>
-</section></main>
-<footer class="wrap row"><span>Zhejiang University &nbsp; / &nbsp; 2026</span><a href="#top">Back to top</a></footer>
-<dialog id="modal"><div class="row"><strong id="modalTitle"></strong><button id="close">Close ×</button></div><div id="content"></div></dialog></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond Visual Understanding</title>
+  <link rel="canonical" href="https://river-zhang.github.io/direct-visual-production/">
+  <script>
+    window.location.replace("https://river-zhang.github.io/direct-visual-production/" + window.location.search + window.location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0; url=https://river-zhang.github.io/direct-visual-production/">
+</head>
+<body>
+  <p>The project page has moved. <a href="https://river-zhang.github.io/direct-visual-production/">Visit Beyond Visual Understanding</a>.</p>
+</body>
+</html>
