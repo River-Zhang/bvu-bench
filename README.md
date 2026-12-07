@@ -1,3 +1,3 @@
 # Beyond Visual Understanding
 
-The project website has moved to [Direct Visual Production](https://river-zhang.github.io/direct-visual-production/). Existing links to the original Pages address forward to the new site.
+The [public project page](https://river-zhang.github.io/llm-direct-visual-production/) presents our study of frontier LLMs as direct visual producers. Existing links to this Pages address forward to the project page.
